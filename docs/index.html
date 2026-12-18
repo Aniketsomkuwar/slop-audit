@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Slop Audit — Find AI-generated slop, with evidence and a fix order | Remostarts</title>
+  <meta name="description" content="Slop Audit is a skill for AI agents that finds AI-generated slop in a UI, a codebase or a piece of copy — 245 patterns, 18 categories, four audit passes, with evidence and a fix order." />
+  <meta name="theme-color" content="#030a14" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Slop Audit home">
+          <img src="logo-white.svg" alt="Remostarts" />
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-name">Slop Audit</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#catalog">Catalog</a>
+          <a href="#passes">Four passes</a>
+          <a href="#install">Install</a>
+        </nav>
+        <a class="nav-github" href="https://github.com/Remostarts/slop-audit" target="_blank" rel="noopener" aria-label="View Slop Audit on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <div class="badge"><span class="badge-dot" aria-hidden="true"></span> Audit skill for AI agents</div>
+          <h1>Find the slop.<br /><span class="text-brand">Then fix it in order.</span></h1>
+          <p class="hero-sub">
+            A page can pass every visual check and still leak a secret, race a fetch and carry
+            <code>any</code> through its whole boundary. Slop Audit scans both surfaces — what the user
+            sees, and the source that produced it — with evidence and a fix order.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalog">
+              Browse 245 patterns
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn" href="#install">Install the skill</a>
+          </div>
+
+          <div class="stat-strip">
+            <div class="stat"><span class="stat-n" id="statTotal">245</span><span class="stat-l">patterns</span></div>
+            <div class="stat"><span class="stat-n">18</span><span class="stat-l">categories</span></div>
+            <div class="stat"><span class="stat-n">4</span><span class="stat-l">audit passes</span></div>
+            <div class="stat"><span class="stat-n">58</span><span class="stat-l">source checks</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog -->
+      <section class="section" id="catalog">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="badge">The catalog</div>
+            <h2>Every pattern, <span class="text-brand">searchable</span></h2>
+            <p>The full 18-category catalog. Search by keyword or ID, filter by surface, and open any pattern to see its tell, evidence class and correction.</p>
+          </div>
+
+          <div class="explorer">
+            <div class="explorer-bar">
+              <label class="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="search" type="search" placeholder="Search patterns — try gradient, focus, fetch, V6…" aria-label="Search patterns" autocomplete="off" />
+                <button id="searchClear" type="button" class="search-clear" aria-label="Clear search" hidden>×</button>
+              </label>
+              <div class="surface-filter" role="group" aria-label="Filter by surface" id="surfaceFilter">
+                <button type="button" data-surface="all" aria-pressed="true">All surfaces</button>
+                <button type="button" data-surface="Rendered surface" aria-pressed="false">Render</button>
+                <button type="button" data-surface="Source surface" aria-pressed="false">Source</button>
+                <button type="button" data-surface="Domain" aria-pressed="false">Domain</button>
+              </div>
+            </div>
+
+            <div class="cat-chips" id="catChips" role="group" aria-label="Filter by category"></div>
+
+            <p class="result-meta" id="resultMeta" aria-live="polite">Loading catalog…</p>
+
+            <div class="pattern-grid" id="patternGrid"></div>
+
+            <div class="empty" id="emptyState" hidden>
+              <strong>No patterns match that search.</strong>
+              <span>Try a shorter keyword or reset the filters.</span>
+              <button class="btn" id="resetFilters" type="button">Reset filters</button>
+            </div>
+
+            <div class="load-more-wrap">
+              <button class="btn" id="loadMore" type="button" hidden>Show more patterns</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Passes -->
+      <section class="section" id="passes">
+        <div class="wrap">
+          <div class="section-head center">
+            <div class="badge">How it works</div>
+            <h2>Four passes, <span class="text-brand">run in order</span></h2>
+            <p>Each finding carries a pattern ID, a rule ID where one applies, a file and line citation, an evidence class, a confidence level and a severity.</p>
+          </div>
+
+          <div class="pass-grid">
+            <article class="card pass-card">
+              <span class="pass-num mono">Pass 01</span>
+              <h3>Quality failures</h3>
+              <p>WCAG AA contrast, text against the viewport edge, justified text without hyphenation, skipped heading levels, tiny body text, dead interactive elements, happy-path-only states.</p>
+            </article>
+            <article class="card pass-card">
+              <span class="pass-num mono">Pass 02</span>
+              <h3>Catalogued patterns</h3>
+              <p>245 patterns across 18 categories: visual, typography, colour, layout, motion, copy, imagery, quality, composition, accessibility, design tokens, state coverage, real content, responsive, interaction, dark mode, hospitality and engineering.</p>
+            </article>
+            <article class="card pass-card">
+              <span class="pass-num mono">Pass 03</span>
+              <h3>Composition</h3>
+              <p>The page as a whole: archetype uniformity, card-grid and price-pill aggregation, signature footer, graded embeds, retail menu chrome. Hospitality targets run the H1–H18 venue contract.</p>
+            </article>
+            <article class="card pass-card">
+              <span class="pass-num mono">Pass 04</span>
+              <h3>Source</h3>
+              <p>The E1–E58 code contract: derived state, effects without cleanup, fetch in useEffect with no abort, god components, index keys, any at the trust boundary, secrets in the client bundle.</p>
+            </article>
+          </div>
+
+          <div class="callout">
+            <strong>Stage 1 blockers outrank every aesthetic finding.</strong>
+            Q9 (broken JS contract), H15 (fabricated venue claim) and the E security tier are blockers. The Hard Gate rules are blocker or major by definition, never nits.
+            Before remediation a triage step classifies the result as <code>heavy</code>, <code>light</code> or <code>none</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- Install -->
+      <section class="section" id="install">
+        <div class="wrap install-grid">
+          <div>
+            <div class="badge">Install</div>
+            <h2 class="install-title">Add it to your <span class="text-brand">agent</span></h2>
+            <ol class="check-list">
+              <li>Paste <code>prompt.md</code> into Claude Code, Codex, Cursor, Gemini CLI or Aider — it installs the skill for you, or run the commands on the right.</li>
+              <li>Restart the session and load it with <code>/skill slop-audit</code>.</li>
+              <li>Point it at a UI, a codebase or a piece of copy. It runs the four passes and returns findings with evidence and a fix order.</li>
+            </ol>
+            <p class="fine-print">
+              Prefer to prevent slop before it is written? Pair it with
+              <a href="https://github.com/Remostarts/slop-design" target="_blank" rel="noopener">slop-design</a>,
+              the design contract for AI agents. Each repo is self-contained.
+            </p>
+          </div>
+
+          <div class="code-stack">
+            <div class="code">
+              <div class="code-head">
+                <span>bash · manual install</span>
+                <button class="copy-btn" type="button" data-copy="install">Copy</button>
+              </div>
+              <pre id="code-install">git clone https://github.com/Remostarts/slop-audit.git
+mkdir -p ~/.agents/skills/slop-audit
+cp -R slop-audit/SKILL.md slop-audit/references slop-audit/README.md ~/.agents/skills/slop-audit/</pre>
+            </div>
+            <div class="code">
+              <div class="code-head">
+                <span>agent session</span>
+                <button class="copy-btn" type="button" data-copy="skill">Copy</button>
+              </div>
+              <pre id="code-skill">/skill slop-audit</pre>
+            </div>
+            <p class="fine-print">On Windows PowerShell the skill directory is <code>%USERPROFILE%\.agents\skills\slop-audit</code>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <img src="logo-white.svg" alt="Remostarts" />
+            <p>Remostart · Software · AI · Talent · Growth</p>
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/Remostarts/slop-audit" target="_blank" rel="noopener">GitHub repository</a>
+            <a href="https://github.com/Remostarts/slop-design" target="_blank" rel="noopener">slop-design</a>
+            <a href="https://www.remostart.app" target="_blank" rel="noopener">remostart.app</a>
+            <a href="#top">Back to top</a>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>© <span id="year"></span> Remostarts. MIT License.</span>
+          <span>Slop Audit — detect, track and order the fixes.</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Pattern detail dialog -->
+  <dialog class="sheet" id="patternDialog" aria-labelledby="dlgTitle">
+    <div class="sheet-inner">
+      <div class="sheet-head">
+        <div class="sheet-meta">
+          <span class="pid" id="dlgId">V1</span>
+          <span class="pcat" id="dlgCat"></span>
+        </div>
+        <button class="sheet-close" id="dlgClose" type="button" aria-label="Close pattern details">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <h3 class="sheet-title" id="dlgTitle"></h3>
+      <div class="sheet-body">
+        <div class="detail-block" id="blockTell">
+          <h4>The tell</h4>
+          <p id="dlgTell"></p>
+        </div>
+        <div class="detail-block" id="blockConf">
+          <h4>Confidence</h4>
+          <p><span class="conf-chip" id="dlgConf"></span></p>
+        </div>
+        <div class="detail-block" id="blockFix">
+          <h4>Correction</h4>
+          <p id="dlgFix"></p>
+        </div>
+        <div class="detail-block" id="blockCat">
+          <h4>Category</h4>
+          <p id="dlgCatBlurb"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
